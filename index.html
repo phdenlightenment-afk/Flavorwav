@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>FlavorWav — Infused Straws</title>
+<title>FlavorWav™ — Infused Straws</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -259,8 +259,21 @@ nav#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-hei
 }
 
 /* BENEFITS */
-#benefits{line-height:0;font-size:0;}
+#benefits{line-height:0;font-size:0;position:relative;}
 #benefits img{width:100%;display:block;}
+#benefits-tm{
+  position:absolute;
+  top:34%;left:62.5%;
+  transform:translateY(-50%);
+  font-family:'Orbitron',monospace;
+  font-size:clamp(10px,1.8vw,26px);
+  font-weight:700;
+  color:rgba(180,240,255,0.92);
+  text-shadow:0 0 12px rgba(0,212,255,0.8),0 0 28px rgba(0,180,255,0.5);
+  pointer-events:none;
+  line-height:1;
+  letter-spacing:0;
+}
 
 /* NAV CARDS */
 #nav-cards{padding:56px 0;background:var(--dark2);}
@@ -450,6 +463,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
 
 <section id="benefits">
   <img src="FlavorWav%20Benefits%20Page.png" alt="FlavorWav Benefits" onerror="if(!this._tried){this._tried=true;this.src='FlavorWav_Benefits_Page.png';}" />
+  <span id="benefits-tm">&#8482;</span>
 </section>
 
 <section id="nav-cards">
@@ -526,7 +540,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
     <div class="faq-header">
       <span class="section-label">Help Center</span>
       <h2 class="section-title">Frequently Asked Questions</h2>
-      <p style="color:var(--text-dim);font-size:16px;max-width:480px;margin:0 auto 16px;">Everything you need to know about FlavorWav.</p>
+      <p style="color:var(--text-dim);font-size:16px;max-width:480px;margin:0 auto 16px;">Everything you need to know about FlavorWav™.</p>
       <a href="files/flavorwav-full-faq.pdf" download class="faq-dl">&#11015; Download Full FAQ</a>
     </div>
     <div class="faq-cats">
@@ -569,7 +583,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
       <a href="howitworks.html">How It Works</a><a href="tiktok.html">TikTok</a>
       <a href="#contact">Contact</a><a href="#faq">FAQ</a>
     </nav>
-    <p class="footer-copy">&copy; 2025 FlavorWav. All rights reserved. California, USA.</p>
+    <p class="footer-copy">&copy; 2025 FlavorWav™. All rights reserved. California, USA.</p>
   </div>
 </footer>
 

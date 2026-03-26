@@ -266,13 +266,15 @@ nav#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-hei
   top:34%;left:62.5%;
   transform:translateY(-50%);
   font-family:'Orbitron',monospace;
-  font-size:clamp(10px,1.8vw,26px);
+  font-size:clamp(10px,1.8vw,26px)!important;
   font-weight:700;
   color:rgba(180,240,255,0.92);
   text-shadow:0 0 12px rgba(0,212,255,0.8),0 0 28px rgba(0,180,255,0.5);
   pointer-events:none;
   line-height:1;
   letter-spacing:0;
+  z-index:10;
+  display:block;
 }
 
 /* NAV CARDS */
@@ -463,7 +465,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
 
 <section id="benefits">
   <img src="FlavorWav%20Benefits%20Page.png" alt="FlavorWav Benefits" onerror="if(!this._tried){this._tried=true;this.src='FlavorWav_Benefits_Page.png';}" />
-  <span id="benefits-tm">&#8482;</span>
+  <div id="benefits-tm">&#8482;</div>
 </section>
 
 <section id="nav-cards">

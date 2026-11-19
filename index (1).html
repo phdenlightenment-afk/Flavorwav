@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>FlavorWav — Infused Straws</title>
+<title>FlavorWav™ — Infused Straws</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -175,6 +175,12 @@ nav#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-hei
   animation:glowPulse 3s ease-in-out infinite;z-index:-1;}
 @keyframes glowPulse{0%,100%{transform:scale(1);opacity:0.7}50%{transform:scale(1.15);opacity:1}}
 
+/* WATER WAVE CANVAS */
+#hero-water-canvas{
+  position:absolute;bottom:0;left:0;width:100%;height:52%;
+  z-index:3;pointer-events:none;opacity:0.72;
+}
+
 /* WAVES */
 .hero-waves{position:absolute;bottom:0;left:0;right:0;z-index:4;pointer-events:none;height:40%;overflow:hidden;}
 .hw{position:absolute;left:-10%;width:120%;border-radius:50%;border-top-width:2px;border-top-style:solid;border-left:none;border-right:none;border-bottom:none;}
@@ -253,8 +259,23 @@ nav#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-hei
 }
 
 /* BENEFITS */
-#benefits{line-height:0;font-size:0;}
+#benefits{line-height:0;font-size:0;position:relative;}
 #benefits img{width:100%;display:block;}
+#benefits-tm{
+  position:absolute;
+  top:28%;left:69%;
+  transform:translateY(-100%);
+  font-family:'Orbitron',monospace;
+  font-size:clamp(10px,1.8vw,26px)!important;
+  font-weight:700;
+  color:rgba(180,240,255,0.92);
+  text-shadow:0 0 12px rgba(0,212,255,0.8),0 0 28px rgba(0,180,255,0.5);
+  pointer-events:none;
+  line-height:1;
+  letter-spacing:0;
+  z-index:10;
+  display:block;
+}
 
 /* NAV CARDS */
 #nav-cards{padding:56px 0;background:var(--dark2);}
@@ -389,6 +410,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
 </div>
 
 <section id="hero">
+  <canvas id="hero-water-canvas"></canvas>
   <div class="hero-scan"></div>
   <div class="hero-rings">
     <div class="hr-ring"></div>
@@ -443,6 +465,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
 
 <section id="benefits">
   <img src="FlavorWav%20Benefits%20Page.png" alt="FlavorWav Benefits" onerror="if(!this._tried){this._tried=true;this.src='FlavorWav_Benefits_Page.png';}" />
+  <div id="benefits-tm">&#8482;</div>
 </section>
 
 <section id="nav-cards">
@@ -495,7 +518,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
     </div>
     <div class="contact-grid">
       <div>
-        <div class="ci"><div class="ci-icon">&#128231;</div><div><strong>Email</strong><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7d15181111123d1b111c0b120f0a1c0b531e1210">[email&#160;protected]</a></span></div></div>
+        <div class="ci"><div class="ci-icon">&#128231;</div><div><strong>Email</strong><span><a href="mailto:hello@flavorwav.com">hello@flavorwav.com</a></span></div></div>
         <div class="ci"><div class="ci-icon">&#128222;</div><div><strong>Phone</strong><span>+1 (800) FLAV-WAV</span></div></div>
         <div class="ci"><div class="ci-icon">&#128205;</div><div><strong>Location</strong><span>California, USA</span></div></div>
         <div class="social-links">
@@ -519,7 +542,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
     <div class="faq-header">
       <span class="section-label">Help Center</span>
       <h2 class="section-title">Frequently Asked Questions</h2>
-      <p style="color:var(--text-dim);font-size:16px;max-width:480px;margin:0 auto 16px;">Everything you need to know about FlavorWav.</p>
+      <p style="color:var(--text-dim);font-size:16px;max-width:480px;margin:0 auto 16px;">Everything you need to know about FlavorWav™.</p>
       <a href="files/flavorwav-full-faq.pdf" download class="faq-dl">&#11015; Download Full FAQ</a>
     </div>
     <div class="faq-cats">
@@ -547,9 +570,9 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
       <div class="faq-item"><button class="faq-q">Are they biodegradable? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Yes — paper-based with a verified biodegradability report.</div></div></div>
     </div>
     <div class="faq-group" id="faq-returns">
-      <div class="faq-item"><button class="faq-q">What is your return policy? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Returns within 30 days for unopened products. Email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7c14191010133c1a101d0a130e0b1d0a521f1311">[email&#160;protected]</a> with your order number.</div></div></div>
-      <div class="faq-item"><button class="faq-q">My order arrived damaged? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c5ada0a9a9aa85a3a9a4b3aab7b2a4b3eba6aaa8">[email&#160;protected]</a> with a photo and order number. We'll make it right fast.</div></div></div>
-      <div class="faq-item"><button class="faq-q">How do I reach support? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Use the contact form above or email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4b232e2727240b2d272a3d24393c2a3d65282426">[email&#160;protected]</a>. We respond within 1-2 business days.</div></div></div>
+      <div class="faq-item"><button class="faq-q">What is your return policy? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Returns within 30 days for unopened products. Email <a href="mailto:hello@flavorwav.com">hello@flavorwav.com</a> with your order number.</div></div></div>
+      <div class="faq-item"><button class="faq-q">My order arrived damaged? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Email <a href="mailto:hello@flavorwav.com">hello@flavorwav.com</a> with a photo and order number. We'll make it right fast.</div></div></div>
+      <div class="faq-item"><button class="faq-q">How do I reach support? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Use the contact form above or email <a href="mailto:hello@flavorwav.com">hello@flavorwav.com</a>. We respond within 1-2 business days.</div></div></div>
     </div>
   </div>
 </section>
@@ -562,11 +585,92 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
       <a href="howitworks.html">How It Works</a><a href="tiktok.html">TikTok</a>
       <a href="#contact">Contact</a><a href="#faq">FAQ</a>
     </nav>
-    <p class="footer-copy">&copy; 2025 FlavorWav. All rights reserved. California, USA.</p>
+    <p class="footer-copy">&copy; 2025 FlavorWav™. All rights reserved. California, USA.</p>
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
+// WATER WAVE ANIMATION
+(function(){
+  var canvas=document.getElementById('hero-water-canvas');
+  if(!canvas)return;
+  var ctx=canvas.getContext('2d');
+  var t=0;
+
+  var waves=[
+    {amp:7,  freq:0.018, speed:0.022, y:0.08, alpha:0.18, color:'0,210,255'},
+    {amp:10, freq:0.014, speed:0.016, y:0.20, alpha:0.22, color:'0,180,240'},
+    {amp:13, freq:0.011, speed:0.012, y:0.34, alpha:0.28, color:'0,160,230'},
+    {amp:9,  freq:0.022, speed:0.028, y:0.22, alpha:0.14, color:'80,220,255'},
+    {amp:16, freq:0.009, speed:0.009, y:0.50, alpha:0.32, color:'0,140,220'},
+    {amp:11, freq:0.016, speed:0.019, y:0.42, alpha:0.20, color:'0,200,255'},
+    {amp:6,  freq:0.026, speed:0.034, y:0.15, alpha:0.12, color:'100,230,255'},
+    {amp:18, freq:0.007, speed:0.007, y:0.62, alpha:0.35, color:'0,120,210'},
+  ];
+
+  function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;}
+  resize();
+  window.addEventListener('resize',resize,{passive:true});
+
+  function draw(){
+    var W=canvas.width,H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+
+    // Shimmering surface highlights
+    for(var i=0;i<waves.length;i++){
+      var w=waves[i];
+      var baseY=w.y*H;
+      ctx.beginPath();
+      ctx.moveTo(0,baseY);
+      for(var x=0;x<=W;x+=2){
+        var y=baseY
+          +Math.sin(x*w.freq + t*w.speed*60)*w.amp
+          +Math.sin(x*w.freq*1.7 + t*w.speed*40+1.2)*w.amp*0.45
+          +Math.sin(x*w.freq*0.6 + t*w.speed*25+2.5)*w.amp*0.3;
+        ctx.lineTo(x,y);
+      }
+      ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
+
+      var grad=ctx.createLinearGradient(0,baseY-w.amp,0,baseY+w.amp*2);
+      grad.addColorStop(0,'rgba('+w.color+','+(w.alpha*0.9)+')');
+      grad.addColorStop(0.4,'rgba('+w.color+','+w.alpha+')');
+      grad.addColorStop(1,'rgba('+w.color+',0)');
+      ctx.fillStyle=grad;
+      ctx.fill();
+
+      // bright crest line
+      ctx.beginPath();
+      ctx.moveTo(0,baseY);
+      for(var x=0;x<=W;x+=2){
+        var y=baseY
+          +Math.sin(x*w.freq + t*w.speed*60)*w.amp
+          +Math.sin(x*w.freq*1.7 + t*w.speed*40+1.2)*w.amp*0.45;
+        ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle='rgba('+w.color+','+(w.alpha*0.55)+')';
+      ctx.lineWidth=1.2;
+      ctx.stroke();
+    }
+
+    // Sparkle glints on the surface
+    ctx.save();
+    for(var s=0;s<18;s++){
+      var sx=((s*137.5+t*28)%1)*W;
+      var sy=H*(0.05+((s*79.3+t*9)%1)*0.55);
+      var sz=0.5+Math.abs(Math.sin(t*0.04+s*1.3))*2.5;
+      var sa=Math.abs(Math.sin(t*0.07+s*2.1))*0.55;
+      ctx.beginPath();
+      ctx.arc(sx,sy,sz,0,Math.PI*2);
+      ctx.fillStyle='rgba(180,240,255,'+sa+')';
+      ctx.fill();
+    }
+    ctx.restore();
+
+    t+=0.016;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
 // CURSOR
 (function(){
   var dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');

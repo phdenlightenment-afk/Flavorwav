@@ -1,0 +1,154 @@
+/* =====================================================================
+   FlavorWav — Packaging Accents
+   Keeps the neon site as it is and adds the gold details from the
+   INFUZED boxes: gold headline shine, diamond rules, gold labels,
+   gold outline buttons, the box photo and the box's sign-off lines.
+   Loaded after each page's own <style>. Delete the <link> to revert.
+   ===================================================================== */
+
+:root{
+  --gold:#d4af5a;
+  --gold-light:#f0d68f;
+  --gold-metal:linear-gradient(100deg,#b8913f 0%,#f4e3b0 35%,#d4af5a 60%,#f0d68f 100%);
+}
+
+/* Headlines: white into gold instead of white into cyan */
+.section-title,.shop-title,.page-title{
+  background:linear-gradient(135deg,#fff 25%,var(--gold-light) 60%,var(--gold) 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+/* "Ride the Wave." keeps its neon glow but shines gold */
+.slogan-line2 span{
+  background:linear-gradient(100deg,#fff 0%,var(--gold-light) 40%,var(--gold) 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  filter:drop-shadow(0 0 10px rgba(0,212,255,.75)) drop-shadow(0 0 26px rgba(212,175,90,.45))!important;
+}
+
+/* Small labels in gold with the box's line-and-diamond rule */
+.section-label{
+  color:var(--gold)!important;opacity:1!important;
+  display:inline-flex!important;align-items:center;gap:12px;
+}
+.section-label::before,.section-label::after{
+  content:'';width:40px;height:9px;
+  background:linear-gradient(var(--gold),var(--gold)) center/100% 1px no-repeat;
+}
+.section-label::before{
+  -webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000);
+}
+.section-label::after{
+  -webkit-mask:linear-gradient(90deg,#000,transparent);mask:linear-gradient(90deg,#000,transparent);
+}
+.hero-divider{
+  width:170px!important;height:10px!important;
+  background:
+    linear-gradient(var(--gold),var(--gold)) left center/72px 1px no-repeat,
+    linear-gradient(var(--gold),var(--gold)) right center/72px 1px no-repeat!important;
+  position:relative;
+}
+.hero-divider::after{
+  content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;
+  background:var(--gold);transform:translate(-50%,-50%) rotate(45deg);
+  box-shadow:0 0 8px rgba(212,175,90,.7);
+}
+
+/* Hero badge & stats pick up gold */
+.hero-badge{border-color:rgba(212,175,90,.5)!important;background:rgba(212,175,90,.08)!important;color:var(--gold-light)!important;}
+.hbadge-dot{background:var(--gold)!important;box-shadow:0 0 8px var(--gold)!important;}
+.hstat-num{color:var(--gold-light)!important;text-shadow:0 0 16px rgba(212,175,90,.45)!important;}
+
+/* Buttons: primary stays neon; outline buttons become gold */
+.btn-outline,.faq-dl{color:var(--gold-light)!important;border-color:var(--gold)!important;}
+.btn-outline:hover,.faq-dl:hover{background:rgba(212,175,90,.1)!important;}
+
+/* Card titles and hover edges in gold */
+.nc-title{color:var(--gold-light)!important;}
+.nav-card:hover{border-color:rgba(212,175,90,.55)!important;
+  box-shadow:0 16px 50px rgba(0,0,0,.4),0 0 30px rgba(212,175,90,.12)!important;}
+.ci strong,.fg label{color:var(--gold)!important;}
+.faq-cat.active{border-color:var(--gold)!important;color:var(--gold-light)!important;background:rgba(212,175,90,.1)!important;}
+.faq-item.open{border-color:rgba(212,175,90,.45)!important;}
+.faq-item.open .faq-q,.faq-q:hover{color:var(--gold-light)!important;}
+.faq-item.open .faq-icon{border-color:var(--gold)!important;color:var(--gold)!important;}
+
+/* Box photo in the shop section: neon glow behind, gold rim light */
+.shop-product-img{width:220px!important;
+  filter:drop-shadow(0 0 30px rgba(0,212,255,.35)) drop-shadow(0 0 60px rgba(123,47,255,.25)) drop-shadow(0 0 2px rgba(212,175,90,.6))!important;}
+
+/* The box's sign-off lines in the footer */
+.pkg-signoff{display:flex;flex-direction:column;align-items:center;gap:12px;margin:6px 0 24px;}
+.pkg-signoff .ps-claim{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;
+  background:var(--gold-metal);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.pkg-signoff .ps-note{font-size:14px;letter-spacing:1.5px;color:var(--text-dim);}
+.pkg-signoff .ps-badge{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--gold);padding:7px 16px;}
+
+/* ---------- 3D package in the shop section ---------- */
+.pkg-stage{--w:210px;--h:396px;--d:72px;
+  position:relative;width:calc(var(--w) + 120px);height:calc(var(--h) + 90px);
+  margin:0 auto 26px;perspective:1100px;display:flex;align-items:flex-start;justify-content:center;
+  padding-top:20px;cursor:grab;}
+.pkg-float{transform-style:preserve-3d;animation:pkgBob 5s ease-in-out infinite;}
+.pkg-sway{transform-style:preserve-3d;animation:pkgSway 9s ease-in-out infinite;}
+.pkg-box{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;
+  transform:rotateX(var(--rx,-8deg)) rotateY(var(--ry,-26deg));
+  transition:transform .7s cubic-bezier(.2,.8,.2,1);}
+.pkg-face{position:absolute;inset:0;backface-visibility:hidden;}
+.pkg-front{transform:translateZ(calc(var(--d)/2));background:#0b0a09;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(212,175,90,.35);}
+.pkg-front img{width:100%;height:100%;object-fit:cover;display:block;}
+/* light sweeping across the coated board */
+.pkg-front::after{content:'';position:absolute;inset:-20% -60%;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.16) 48%,rgba(255,240,200,.28) 50%,rgba(255,255,255,.1) 53%,transparent 60%);
+  animation:pkgSheen 6.5s ease-in-out infinite;pointer-events:none;}
+/* soft edge shading so the front reads as a surface, not a picture */
+.pkg-front::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 12%,transparent 85%,rgba(255,255,255,.06));}
+.pkg-back{transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:#f5efe2;}
+.pkg-right,.pkg-left{width:var(--d);left:calc((var(--w) - var(--d))/2);
+  background:linear-gradient(90deg,#2a2419,#17140f 60%,#0e0c09);
+  box-shadow:inset 0 0 0 1px rgba(212,175,90,.28);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0;}
+.pkg-right{transform:rotateY(90deg) translateZ(calc(var(--w)/2));}
+.pkg-left{transform:rotateY(-90deg) translateZ(calc(var(--w)/2));}
+.pkg-right::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,.28));pointer-events:none;}
+.pkg-side-word{writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:24px;letter-spacing:7px;
+  background:var(--gold-metal);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.pkg-side-sub{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Orbitron',monospace;
+  font-size:7px;letter-spacing:4px;color:var(--gold);}
+.pkg-side-diamond{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);}
+.pkg-top,.pkg-bottom{height:var(--d);top:calc((var(--h) - var(--d))/2);
+  background:linear-gradient(180deg,#1d1912,#0b0a09);box-shadow:inset 0 0 0 1px rgba(212,175,90,.35);}
+.pkg-top{transform:rotateX(90deg) translateZ(calc(var(--h)/2));}
+.pkg-top::after{content:'';position:absolute;left:8%;right:8%;top:50%;height:1px;background:rgba(212,175,90,.45);}
+.pkg-bottom{transform:rotateX(-90deg) translateZ(calc(var(--h)/2));}
+/* floor shadow + neon spill */
+.pkg-shadow{position:absolute;left:50%;bottom:8px;width:calc(var(--w) * 1.25);height:34px;
+  transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.75) 0%,rgba(0,0,0,.35) 45%,transparent 70%);
+  animation:pkgShadow 5s ease-in-out infinite;}
+.pkg-glow{position:absolute;inset:10% 0 18%;border-radius:50%;z-index:-1;
+  background:radial-gradient(ellipse at center,rgba(0,212,255,.22),rgba(123,47,255,.14) 45%,transparent 70%);
+  filter:blur(18px);}
+@keyframes pkgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pkgShadow{0%,100%{transform:translateX(-50%) scale(1);opacity:1}50%{transform:translateX(-50%) scale(.86);opacity:.7}}
+@keyframes pkgSway{0%,100%{transform:rotateY(0)}50%{transform:rotateY(10deg)}}
+@keyframes pkgSheen{0%,55%{transform:translateX(-55%)}85%,100%{transform:translateX(55%)}}
+@media(max-width:600px){.pkg-stage{--w:170px;--h:320px;--d:58px;}}
+@media(prefers-reduced-motion:reduce){.pkg-float,.pkg-sway,.pkg-front::after,.pkg-shadow{animation:none!important;}}
+
+/* smaller box for product cards */
+.pkg-stage.pkg-sm{--w:150px;--h:277px;--d:50px;width:100%;height:300px;padding-top:4px;margin:0 auto;}
+.pkg-sm .pkg-side-word{font-size:17px;letter-spacing:5px;}
+.pkg-sm .pkg-side-sub{font-size:6px;letter-spacing:3px;}
+.pkg-sm .pkg-shadow{bottom:0;height:24px;}
+.pkg-sm .pkg-glow{background:radial-gradient(ellipse at center,rgba(234,179,8,.22),rgba(212,175,90,.12) 45%,transparent 70%);}
+/* per-flavor tints */
+.pkg-grape .pkg-right,.pkg-grape .pkg-left,.pkg-grape .pkg-top,.pkg-grape .pkg-bottom{
+  background:linear-gradient(90deg,#3a1f52,#24123a 60%,#160a24)!important;}
+.pkg-grape .pkg-glow,.pkg-berry .pkg-glow{background:radial-gradient(ellipse at center,rgba(168,85,247,.28),rgba(123,47,255,.14) 45%,transparent 70%);}
+.pkg-blue .pkg-glow{background:radial-gradient(ellipse at center,rgba(0,140,255,.3),rgba(0,212,255,.14) 45%,transparent 70%);}
+.pkg-blue .pkg-right,.pkg-blue .pkg-left,.pkg-blue .pkg-top,.pkg-blue .pkg-bottom{
+  background:linear-gradient(90deg,#0f1e33,#0a1322 60%,#060b14)!important;}

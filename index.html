@@ -375,6 +375,8 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:32px;}}
 @media(max-width:600px){.hero-actions{flex-direction:column;align-items:center;}.cards-grid{grid-template-columns:1fr 1fr;}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="packaging-accents.css"/>
 </head>
 <body>
 
@@ -499,7 +501,18 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
   <div class="shop-bg"></div>
   <div class="container">
     <div class="shop-content">
-      <img src="FLAVPACK_14.png" alt="FlavorWav Pack" class="shop-product-img" />
+      <div class="pkg-stage" id="pkgStage" role="img" aria-label="FlavorWav Infuzed Flavor Straws Variety Pack box">
+        <div class="pkg-glow"></div>
+        <div class="pkg-float"><div class="pkg-sway"><div class="pkg-box" id="pkgBox">
+          <div class="pkg-face pkg-front"><img src="packaging-variety-front.png" alt=""/></div>
+          <div class="pkg-face pkg-back"></div>
+          <div class="pkg-face pkg-right"><span class="pkg-side-diamond"></span><span class="pkg-side-word">INFUZED</span><span class="pkg-side-sub">FLAVORWAV</span></div>
+          <div class="pkg-face pkg-left"><span class="pkg-side-diamond"></span><span class="pkg-side-word">INFUZED</span><span class="pkg-side-sub">FLAVORWAV</span></div>
+          <div class="pkg-face pkg-top"></div>
+          <div class="pkg-face pkg-bottom"></div>
+        </div></div></div>
+        <div class="pkg-shadow"></div>
+      </div>
       <h2 class="shop-title">Ready to Ride<br/>the Wav?</h2>
       <p class="shop-desc">Premium infused straws packed with flavor, vitamins, caffeine, and fiber. Free shipping on qualifying orders.</p>
       <div class="shop-actions">
@@ -585,6 +598,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
       <a href="howitworks.html">How It Works</a><a href="tiktok.html">TikTok</a>
       <a href="#contact">Contact</a><a href="#faq">FAQ</a>
     </nav>
+    <div class="pkg-signoff"><span class="ps-claim">Supports Focus. Enhances Wellness.</span><span class="ps-note">No PFAS and No Microplastics</span><span class="ps-badge">Patent Pending</span></div>
     <p class="footer-copy">&copy; 2025 FlavorWav™. All rights reserved. California, USA.</p>
   </div>
 </footer>
@@ -730,4 +744,22 @@ document.querySelectorAll('.faq-cat').forEach(function(btn){
 });
 // CONTACT
 function sendMsg(){
-  var n=document.getElementById('cname').value.trim(),e=document.getElemen
+  var n=document.getElementById('cname').value.trim(),e=document.getElementById('cemail').value.trim(),m=document.getElementById('cmsg').value.trim();
+  if(!n||!e||!m){alertBox('Please fill in your name, email and message.');return;}
+  var body='Name: '+n+'\nEmail: '+e+'\n\n'+m;
+  window.location.href='mailto:hello@flavorwav.com?subject='+encodeURIComponent('Website message from '+n)+'&body='+encodeURIComponent(body);
+}
+function alertBox(t){var b=document.querySelector('#contact .btn-primary');if(!b)return;var o=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=o;},2600);}
+// 3D PACKAGE TILT
+(function(){
+  var st=document.getElementById('pkgStage'),bx=document.getElementById('pkgBox');
+  if(!st||!bx)return;
+  st.addEventListener('pointermove',function(e){
+    var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;
+    bx.style.setProperty('--ry',(-26+x*50)+'deg');bx.style.setProperty('--rx',(-8-y*18)+'deg');
+  });
+  st.addEventListener('pointerleave',function(){bx.style.removeProperty('--ry');bx.style.removeProperty('--rx');});
+})();
+</script>
+</body>
+</html>

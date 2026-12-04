@@ -166,3 +166,10 @@
   .nav-links{gap:13px;}
   .nav-links a{font-size:9.5px!important;letter-spacing:1px!important;}
 }
+
+/* Footer social links */
+.footer-social{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:-4px 0 22px;}
+.footer-social a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:50px;
+  border:1px solid rgba(212,175,90,.4);color:var(--gold-light);font-size:14px;letter-spacing:.5px;
+  transition:background .3s,border-color .3s;}
+.footer-social a:hover{background:rgba(212,175,90,.1);border-color:var(--gold);}

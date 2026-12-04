@@ -3,7 +3,25 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Reviews &mdash; FlavorWav</title>
+<title>Reviews — FlavorWav™</title>
+<meta name="description" content="Read what people are saying about FlavorWav infused flavor straws, and share your own review."/>
+<link rel="canonical" href="https://www.flavorwav.com/reviews.html"/>
+<link rel="icon" type="image/png" href="favicon.png"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png"/>
+<meta name="theme-color" content="#050a14"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="FlavorWav"/>
+<meta property="og:title" content="Reviews — FlavorWav™"/>
+<meta property="og:description" content="Read what people are saying about FlavorWav infused flavor straws, and share your own review."/>
+<meta property="og:url" content="https://www.flavorwav.com/reviews.html"/>
+<meta property="og:image" content="https://www.flavorwav.com/flavorwav-share.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Reviews — FlavorWav™"/>
+<meta name="twitter:description" content="Read what people are saying about FlavorWav infused flavor straws, and share your own review."/>
+<meta name="twitter:image" content="https://www.flavorwav.com/flavorwav-share.jpg"/>
+
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -49,7 +67,7 @@ nav#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-hei
 .section-title span{background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 
 /* HERO */
-.page-hero{padding:calc(var(--nav-height) + 60px) 24px 60px;text-align:center;background:url('flav%20hero%20background.png') center/cover no-repeat;position:relative;}
+.page-hero{padding:calc(var(--nav-height) + 60px) 24px 60px;text-align:center;background:url('flavorwav-hero-bg.webp') center/cover no-repeat;position:relative;}
 .page-hero::before{content:'';position:absolute;inset:0;background:rgba(5,10,20,0.75);}
 .page-hero-inner{position:relative;z-index:1;}
 
@@ -103,7 +121,7 @@ nav#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-hei
 
 /* SUBMIT REVIEW FORM */
 .submit-section{background:var(--dark2);padding:80px 24px;position:relative;overflow:hidden;}
-.submit-section::before{content:'';position:absolute;inset:0;background:url('flav%20hero%20background.png') center/cover no-repeat;opacity:0.06;}
+.submit-section::before{content:'';position:absolute;inset:0;background:url('flavorwav-hero-bg.webp') center/cover no-repeat;opacity:0.06;}
 .submit-inner{max-width:700px;margin:0 auto;position:relative;z-index:1;}
 .submit-header{text-align:center;margin-bottom:48px;}
 .submit-form{background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);border-radius:24px;padding:40px;}
@@ -154,7 +172,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
 
 <nav id="navbar">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><img src="FLAVORWAVLOGOOFFICIAL.png" alt="FlavorWav"/></a>
+    <a href="index.html" class="nav-logo"><img src="flavorwav-logo.webp" alt="FlavorWav"/></a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -383,14 +401,14 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
 
 <footer>
   <div class="ftr-inner">
-    <div class="footer-logo"><img src="FLAVORWAVLOGOOFFICIAL.png" alt="FlavorWav"/></div>
+    <div class="footer-logo"><img src="flavorwav-logo.webp" alt="FlavorWav"/></div>
     <nav class="footer-links">
       <a href="index.html">Home</a><a href="about.html">About</a><a href="flavors.html">Flavors</a>
       <a href="howitworks.html">How It Works</a><a href="tiktok.html">TikTok</a>
       <a href="reviews.html">Reviews</a><a href="index.html#contact">Contact</a><a href="index.html#faq">FAQ</a>
     </nav>
-    <div class="pkg-signoff"><span class="ps-claim">Supports Focus. Enhances Wellness.</span><span class="ps-note">No PFAS and No Microplastics</span><span class="ps-badge">Patent Pending</span></div>
-    <p class="footer-copy">&copy; 2025 FlavorWav. All rights reserved. California, USA.</p>
+    <div class="pkg-signoff"><span class="ps-claim">Supports Focus. Enhances Wellness.</span><span class="ps-note">No PFAS and No Microplastics</span><span class="ps-badge">Patent Pending</span><p class="ps-fda">These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p></div>
+    <p class="footer-copy">&copy; <span class="js-year">2026</span> FlavorWav. All rights reserved. California, USA.</p>
   </div>
 </footer>
 
@@ -439,5 +457,6 @@ function filterReviews(flavor, btn){
   });
 }
 </script>
+<script>document.querySelectorAll('.js-year').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>

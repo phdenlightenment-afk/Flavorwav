@@ -152,3 +152,17 @@
 .pkg-blue .pkg-glow{background:radial-gradient(ellipse at center,rgba(0,140,255,.3),rgba(0,212,255,.14) 45%,transparent 70%);}
 .pkg-blue .pkg-right,.pkg-blue .pkg-left,.pkg-blue .pkg-top,.pkg-blue .pkg-bottom{
   background:linear-gradient(90deg,#0f1e33,#0a1322 60%,#060b14)!important;}
+
+/* FDA disclaimer in the footer */
+.pkg-signoff .ps-fda{max-width:560px;margin:6px auto 0;font-size:12px;line-height:1.6;color:rgba(232,244,255,.45);text-align:center;}
+
+/* Nav: show the links on laptops too, and make them readable */
+@media(min-width:1080px){
+  .nav-links{display:flex!important;align-items:center;gap:18px;list-style:none;}
+  .nav-links a{font-size:10.5px!important;letter-spacing:1.4px!important;}
+  .hamburger{display:none!important;}
+}
+@media(min-width:1080px) and (max-width:1279px){
+  .nav-links{gap:13px;}
+  .nav-links a{font-size:9.5px!important;letter-spacing:1px!important;}
+}

@@ -551,7 +551,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
     </div>
     <div class="contact-grid">
       <div>
-        <div class="ci"><div class="ci-icon">&#128231;</div><div><strong>Email</strong><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7d15181111123d1b111c0b120f0a1c0b531e1210">[email&#160;protected]</a></span></div></div>
+        <div class="ci"><div class="ci-icon">&#128231;</div><div><strong>Email</strong><span><a href="mailto:will@rigidfiber.com">will@rigidfiber.com</a></span></div></div>
         <div class="ci"><div class="ci-icon">&#128222;</div><div><strong>Phone</strong><span>+1 (800) FLAV-WAV</span></div></div>
         <div class="ci"><div class="ci-icon">&#128205;</div><div><strong>Location</strong><span>California, USA</span></div></div>
         <div class="social-links">
@@ -560,12 +560,15 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
           <a href="https://www.instagram.com/YOUR-HANDLE" class="social-link">&#128247; Instagram</a> -->
                   </div>
       </div>
-      <div class="contact-form">
-        <div class="fg"><label for="cname">Name</label><input type="text" id="cname" placeholder="Your name"/></div>
-        <div class="fg"><label for="cemail">Email</label><input type="email" id="cemail" placeholder="your@email.com"/></div>
-        <div class="fg"><label for="cmsg">Message</label><textarea id="cmsg" rows="5" placeholder="How can we help?"></textarea></div>
-        <button class="btn btn-primary" onclick="sendMsg()" style="width:100%;justify-content:center;">Send Message</button>
-      </div>
+      <form class="contact-form" id="contactForm" action="https://formspree.io/f/xbgyrvre" method="POST" novalidate>
+        <div class="fg"><label for="cname">Name</label><input type="text" id="cname" name="name" autocomplete="name" placeholder="Your name" required/></div>
+        <div class="fg"><label for="cemail">Email</label><input type="email" id="cemail" name="email" autocomplete="email" placeholder="your@email.com" required/></div>
+        <div class="fg"><label for="cmsg">Message</label><textarea id="cmsg" name="message" rows="5" placeholder="How can we help?" required></textarea></div>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true"/>
+        <input type="hidden" name="_subject" value="New message from the FlavorWav website"/>
+        <button type="submit" class="btn btn-primary" id="contactSend" style="width:100%;justify-content:center;">Send Message</button>
+        <p id="contactStatus" role="status" aria-live="polite" style="min-height:1.4em;margin:4px 0 0;font-size:15px;color:var(--text-dim);"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -604,9 +607,9 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
       <div class="faq-item"><button class="faq-q">Are they biodegradable? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Yes — paper-based with a verified biodegradability report.</div></div></div>
     </div>
     <div class="faq-group" id="faq-returns">
-      <div class="faq-item"><button class="faq-q">What is your return policy? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Returns within 30 days for unopened products. Email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7c14191010133c1a101d0a130e0b1d0a521f1311">[email&#160;protected]</a> with your order number.</div></div></div>
-      <div class="faq-item"><button class="faq-q">My order arrived damaged? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c5ada0a9a9aa85a3a9a4b3aab7b2a4b3eba6aaa8">[email&#160;protected]</a> with a photo and order number. We'll make it right fast.</div></div></div>
-      <div class="faq-item"><button class="faq-q">How do I reach support? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Use the contact form above or email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4b232e2727240b2d272a3d24393c2a3d65282426">[email&#160;protected]</a>. We respond within 1-2 business days.</div></div></div>
+      <div class="faq-item"><button class="faq-q">What is your return policy? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Returns within 30 days for unopened products. Email <a href="mailto:will@rigidfiber.com">will@rigidfiber.com</a> with your order number.</div></div></div>
+      <div class="faq-item"><button class="faq-q">My order arrived damaged? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Email <a href="mailto:will@rigidfiber.com">will@rigidfiber.com</a> with a photo and order number. We'll make it right fast.</div></div></div>
+      <div class="faq-item"><button class="faq-q">How do I reach support? <i class="faq-icon">+</i></button><div class="faq-a"><div class="faq-a-inner">Use the contact form above or email <a href="mailto:will@rigidfiber.com">will@rigidfiber.com</a>. We respond within 1-2 business days.</div></div></div>
     </div>
   </div>
 </section>
@@ -624,7 +627,7 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 // WATER WAVE ANIMATION
 (function(){
   var canvas=document.getElementById('hero-water-canvas');
@@ -764,13 +767,26 @@ document.querySelectorAll('.faq-cat').forEach(function(btn){
   });
 });
 // CONTACT
-function sendMsg(){
-  var n=document.getElementById('cname').value.trim(),e=document.getElementById('cemail').value.trim(),m=document.getElementById('cmsg').value.trim();
-  if(!n||!e||!m){alertBox('Please fill in your name, email and message.');return;}
-  var body='Name: '+n+'\nEmail: '+e+'\n\n'+m;
-  window.location.href='mailto:hello@flavorwav.com?subject='+encodeURIComponent('Website message from '+n)+'&body='+encodeURIComponent(body);
-}
-function alertBox(t){var b=document.querySelector('#contact .btn-primary');if(!b)return;var o=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=o;},2600);}
+(function(){
+  var f=document.getElementById('contactForm');if(!f)return;
+  var btn=document.getElementById('contactSend'),st=document.getElementById('contactStatus');
+  function say(t,ok){st.textContent=t;st.style.color=ok?'var(--gold-light,#f0d68f)':'#ff8a8a';}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var el=f.elements,n=el['name'].value.trim(),e=el['email'].value.trim(),m=el['message'].value.trim();
+    if(!n||!e||!m){say('Please fill in your name, email and message.',false);return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){say('Please enter a valid email address.',false);return;}
+    btn.disabled=true;var o=btn.textContent;btn.textContent='Sending…';st.textContent='';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,d:d};});})
+      .then(function(x){
+        if(x.ok){f.reset();say("Thanks! Your message was sent — we'll get back to you within 1–2 business days.",true);}
+        else{say((x.d.errors&&x.d.errors.map(function(e){return e.message;}).join(' '))||'Sorry, that didn\'t send. Please email will@rigidfiber.com.',false);}
+      })
+      .catch(function(){say("Sorry, that didn't send. Please email will@rigidfiber.com.",false);})
+      .then(function(){btn.disabled=false;btn.textContent=o;});
+  });
+})();
 // 3D PACKAGE TILT
 (function(){
   var st=document.getElementById('pkgStage'),bx=document.getElementById('pkgBox');

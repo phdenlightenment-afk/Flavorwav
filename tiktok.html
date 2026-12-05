@@ -241,20 +241,20 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
 <div class="tt-stats">
   <div class="tt-stats-inner">
     <div style="text-align:center;">
-      <div class="tt-stat-num" id="followerCount">—</div>
-      <div class="tt-stat-label">Followers</div>
-    </div>
-    <div style="text-align:center;">
-      <div class="tt-stat-num">0</div>
-      <div class="tt-stat-label">Videos Posted</div>
-    </div>
-    <div style="text-align:center;">
-      <div class="tt-stat-num">—</div>
-      <div class="tt-stat-label">Total Likes</div>
+      <div class="tt-stat-num" id="postCount">2</div>
+      <div class="tt-stat-label">Posts</div>
     </div>
     <div style="text-align:center;">
       <div class="tt-stat-num">4</div>
       <div class="tt-stat-label">Flavors Featured</div>
+    </div>
+    <div style="text-align:center;">
+      <div class="tt-stat-num">1g</div>
+      <div class="tt-stat-label">Sugar Per Straw</div>
+    </div>
+    <div style="text-align:center;">
+      <div class="tt-stat-num">2026</div>
+      <div class="tt-stat-label">Launched</div>
     </div>
   </div>
 </div>
@@ -398,5 +398,9 @@ footer{background:var(--dark2);border-top:1px solid var(--glass-border);padding:
 (function(){var h=document.getElementById('hamburger'),m=document.getElementById('mobileMenu');if(!h||!m)return;h.addEventListener('click',function(){var o=m.classList.toggle('open');h.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';});document.querySelectorAll('.mobile-link,.mobile-menu .btn').forEach(function(l){l.addEventListener('click',function(){m.classList.remove('open');h.classList.remove('open');document.body.style.overflow='';});});})();
 </script>
 <script>document.querySelectorAll('.js-year').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+<script>
+/* Post counter: counts the live cards in the grid, so it stays accurate as posts are added */
+(function(){var n=document.querySelectorAll('#videosGrid .video-slot.live').length;var el=document.getElementById('postCount');if(el&&n)el.textContent=n;})();
+</script>
 </body>
 </html>
